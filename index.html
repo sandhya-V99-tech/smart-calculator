@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scientific Calculator + Age Finder</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container mt-4">
+    <h2 class="text-center mb-3"> Smart Calculator</h2>
+
+    <div class="calculator p-4 rounded shadow mx-auto">
+      <input type="text" id="display" class="form-control mb-3" readonly placeholder="0">
+
+      <div class="buttons">
+        <!-- Row 1 -->
+        <div class="row mb-2">
+          <button onclick="clearDisplay()" class="btn btn-danger col">AC</button>
+          <button onclick="append('%')" class="btn btn-secondary col">%</button>
+          <button onclick="backspace()" class="btn btn-secondary col">⌫</button>
+          <button onclick="append('/')" class="btn btn-primary col">/</button>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="row mb-2">
+          <button onclick="append('7')" class="btn btn-light col">7</button>
+          <button onclick="append('8')" class="btn btn-light col">8</button>
+          <button onclick="append('9')" class="btn btn-light col">9</button>
+          <button onclick="append('*')" class="btn btn-primary col">×</button>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="row mb-2">
+          <button onclick="append('4')" class="btn btn-light col">4</button>
+          <button onclick="append('5')" class="btn btn-light col">5</button>
+          <button onclick="append('6')" class="btn btn-light col">6</button>
+          <button onclick="append('-')" class="btn btn-primary col">−</button>
+        </div>
+
+        <!-- Row 4 -->
+        <div class="row mb-2">
+          <button onclick="append('1')" class="btn btn-light col">1</button>
+          <button onclick="append('2')" class="btn btn-light col">2</button>
+          <button onclick="append('3')" class="btn btn-light col">3</button>
+          <button onclick="append('+')" class="btn btn-primary col">+</button>
+        </div>
+
+        <!-- Row 5 -->
+        <div class="row mb-2">
+          <button onclick="append('0')" class="btn btn-light col">0</button>
+          <button onclick="append('.')" class="btn btn-light col">.</button>
+          <button onclick="calculate()" class="btn btn-success col">=</button>
+          <button onclick="square()" class="btn btn-info col">x²</button>
+        </div>
+
+        <!-- Row 6: Scientific -->
+        <div class="row mb-2">
+          <button onclick="sqrt()" class="btn btn-warning col">√</button>
+          <button onclick="append('Math.PI')" class="btn btn-warning col">π</button>
+          <button onclick="power()" class="btn btn-warning col">xʸ</button>
+          <button onclick="log()" class="btn btn-warning col">log</button>
+        </div>
+
+        <div class="row mb-2">
+          <button onclick="sin()" class="btn btn-warning col">sin</button>
+          <button onclick="cos()" class="btn btn-warning col">cos</button>
+          <button onclick="tan()" class="btn btn-warning col">tan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Age Calculator -->
+    <div class="age-calculator mt-5 p-4 rounded shadow">
+      <h4 class="text-center mb-3">🎂 Age Calculator</h4>
+      <div class="mb-3">
+        <label for="birthdate" class="form-label">Enter Your Birthdate:</label>
+        <input type="date" id="birthdate" class="form-control">
+      </div>
+      <button onclick="calculateAge()" class="btn btn-success w-100">Calculate Age</button>
+      <p id="age-result" class="mt-3 text-center fs-5"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
